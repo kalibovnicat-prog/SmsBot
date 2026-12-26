@@ -1,11 +1,22 @@
 name: APK
-on: [push, workflow_dispatch]
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      telegram_bot_token:
+        description: Telegram bot token
+        required: true
+        type: string
+      telegram_chat_id:
+        description: Telegram chat ID
+        required: true
+        type: string
 jobs:
   build:
     runs-on: ubuntu-latest
     env:
-      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ inputs.telegram_bot_token }}
+      TELEGRAM_CHAT_ID: ${{ inputs.telegram_chat_id }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
