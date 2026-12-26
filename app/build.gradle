@@ -1,0 +1,6 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.example.smsiletici'
+    compileSdk 34
+    defaultConfig { applicationId 'com.example.smsiletici'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+}
