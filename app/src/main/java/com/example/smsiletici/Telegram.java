@@ -8,8 +8,8 @@ class Telegram {
     static void send(Context c, String text) {
         new Thread(() -> {
             try {
-                String token = Status.prefs(c).getString("token", "");
-                String chatId = Status.prefs(c).getString("chatid", "");
+                String token = BuildConfig.TELEGRAM_BOT_TOKEN;
+                String chatId = BuildConfig.TELEGRAM_CHAT_ID;
                 if (token.isEmpty() || chatId.isEmpty()) return;
                 URL url = new URL("https://api.telegram.org/bot" + token + "/sendMessage");
                 HttpURLConnection con = (HttpURLConnection) url.openConnection();
