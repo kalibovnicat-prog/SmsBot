@@ -2,6 +2,7 @@ package com.example.smsiletici;
 import android.Manifest;
 import android.app.*;
 import android.os.*;
+import android.provider.Settings;
 import android.widget.*;
 
 public class MainActivity extends Activity {
@@ -19,6 +20,13 @@ public class MainActivity extends Activity {
         test.setOnClickListener(v -> {
             Telegram.send(this, "Test: SMS İletici bu sohbete bağlandı.");
             Toast.makeText(this, "Gönderildi, Telegram'ı kontrol edin", Toast.LENGTH_SHORT).show();
+        });
+
+        Button notificationAccess = new Button(this);
+        notificationAccess.setText("WhatsApp bildirim izni ver");
+        notificationAccess.setOnClickListener(v -> {
+            startActivity(new Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS));
+            Toast.makeText(this, "WhatsApp bildirim erişimini etkinleştirin", Toast.LENGTH_LONG).show();
         });
 
         boolean configured = !BuildConfig.TELEGRAM_BOT_TOKEN.isEmpty()
@@ -40,7 +48,7 @@ public class MainActivity extends Activity {
             Status.update(this);
         });
 
-        root.addView(info); root.addView(test); root.addView(on);
+        root.addView(info); root.addView(test); root.addView(notificationAccess); root.addView(on);
         setContentView(root);
         requestPermissions(new String[]{Manifest.permission.RECEIVE_SMS, "android.permission.POST_NOTIFICATIONS"}, 1);
     }
